@@ -2,13 +2,12 @@
 require 'db.php';
 session_start();
 
-// إذا المستخدم ماشي admin، يرجعو للصفحة الرئيسية
 if(!isset($_SESSION['role']) || $_SESSION['role'] != 'admin'){
     header("Location: index.php");
     exit;
 }
 
-// جلب معلومات الفيلم
+// get movie infos
 $id = $_GET['id'] ?? 0;
 $stmt = $conn->prepare("SELECT * FROM movies WHERE id = ?");
 $stmt->execute([$id]);
